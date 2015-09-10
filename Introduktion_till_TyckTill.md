@@ -1,36 +1,37 @@
-#labels Featured
 
-# Innehåll 
 
- * labels Featured
- * Innehåll
- * Introduktion
-  * Komponenter:
-  * Beroenden (oppna-program):
-  * Beroenden (tredje part):
- * Systemöversikt
-  * Orbeon-konfiguration
- * Sätta upp sin lokala utvecklingsmiljö
-  * Installation av Orbeon
-  * Deploy av web-projektet
-  * Testa portlets lokalt
-   * Deploy av portlets till !OpenPortlet Container
- * Att skapa en release på google code
 
+
+# Inneh?ll  
+
+
+* Inneh?ll 
+* Introduktion 
+ *Komponenter:
+ *Beroenden (oppna-program):
+ *Beroenden (tredje part):
+* System?versikt 
+ * Orbeon-konfiguration 
+* S?tta upp sin lokala utvecklingsmilj? 
+ * Installation av Orbeon 
+ * Deploy av web-projektet 
+ * Testa portlets lokalt 
+  * Deploy av portlets till !OpenPortlet Container 
+* Att skapa en release p? google code 
 
 # Introduktion 
-Tyck Till är en applikation som används för att skicka felrapporter samt övrig feedback. Den används för att hantera felrapporter och övrig feedback i portalen. Felrapporterna skickas vidare till konfigurerbara mål(idag USD, Pivotal Tracker eller EMail). Ett portlet-filter samt ett servlet-filter finns för att fånga Java Exceptions som inte hanteras på annat sätt. 
+Tyck Till ?r en applikation som anv?nds f?r att skicka felrapporter samt ?vrig feedback. Den anv?nds f?r att hantera felrapporter och ?vrig feedback i portalen. Felrapporterna skickas vidare till konfigurerbara m?l(idag USD, Pivotal Tracker eller EMail). Ett portlet-filter samt ett servlet-filter finns f?r att f?nga Java Exceptions som inte hanteras p? annat s?tt. 
 
 ##Komponenter:
-tyck-till-test-portlet (Visar hur en portlet anpassas för Tyck-till m.h.a. portletFilter)
+tyck-till-test-portlet (Visar hur en portlet anpassas f?r Tyck-till m.h.a. portletFilter)
 
-tyck-till-test-servlet  (Visar hur en webapp anpassas för Tyck-till  m.h.a. servlet Filter)
+tyck-till-test-servlet  (Visar hur en webapp anpassas f?r Tyck-till  m.h.a. servlet Filter)
 
-tyck-till-core-bc-module-portlet(Tyck-till portlet med formulär i Iframe)
+tyck-till-core-bc-module-portlet(Tyck-till portlet med formul?r i Iframe)
 
 tyck-till-core-bc-module-web (Tyck-till applikationen)
 
-tyck-till-core-bc-composite-svc ( Logik för routning av felrapporter till de olika målen)
+tyck-till-core-bc-composite-svc ( Logik f?r routning av felrapporter till de olika m?len)
 
 ##Beroenden (oppna-program):
 
@@ -42,69 +43,69 @@ commons-util-core-bc-composite-svc-pivotaltracker
 
 ##Beroenden (tredje part):
 
-Spring, Jersey, Axis, Orbeon, slf4j, aop-alliance, commons-codec, ... (se pom-filer för detaljer)
+Spring, Jersey, Axis, Orbeon, slf4j, aop-alliance, commons-codec, ... (se pom-filer f?r detaljer)
 
-Applikationen bygger på ett formulär implementerat enligt standarden [XForms](http://www.w3.org/TR/xforms/). Som implementation av XForms används open source-produkten [http://www.orbeon.com Orbeon]. Se [Anvisningar_Anslutningsskikt_formularhantering_XForms referensarkitekturens anvisningar] för mer information om hur XForms och Orbeon skall användas.
+Applikationen bygger p? ett formul?r implementerat enligt standarden [XForms](http://www.w3.org/TR/xforms/ ). Som implementation av XForms anv?nds open source-produkten [Orbeon](http://www.orbeon.com ). Se [referensarkitekturens anvisningar](https://github.com/Vastra-Gotalandsregionen/oppna-program/wiki/Anvisningar_Anslutningsskikt_formularhantering_XForms ) f?r mer information om hur XForms och Orbeon skall anv?ndas.
 
-# Systemöversikt 
+# System?versikt  
 
-Nuvarande beta-version av Orbeon har inte gått att köra varken på !WebSphere Portal 6.1 eller LifeRay 5.2.3. Därför kör vi Tyck till som en webapplikation på Tomcat tills vidare. Webbapplikationen är sedan inlänkad i portalen via en IFrame. 
+Nuvarande beta-version av Orbeon har inte g?tt att k?ra varken p? !WebSphere Portal 6.1 eller LifeRay 5.2.3. D?rf?r k?r vi Tyck till som en webapplikation p? Tomcat tills vidare. Webbapplikationen ?r sedan inl?nkad i portalen via en IFrame. 
 
-Test-portlet-modulen innehåller en enkelt testportlet som är till för att testa portletfiltret, som öppnar upp felformuläret i ett popupfönster. Filtret fångar både information om felet som uppstått samt om vilken användare som var inloggad. 
+Test-portlet-modulen inneh?ller en enkelt testportlet som ?r till f?r att testa portletfiltret, som ?ppnar upp felformul?ret i ett popupf?nster. Filtret f?ngar b?de information om felet som uppst?tt samt om vilken anv?ndare som var inloggad. 
  
  
 ## Orbeon-konfiguration 
 
-Tyck till kör _separat deployment_ av Orbeon enligt instruktionerna som återfinns [här](http://www.orbeon.com/ops/doc/reference-xforms-java). Orbeon.war har döpts om till orbeon-3.7.0.war och deployats på Tomcat - detta för att man ska kunna köra flera olika versioner samtidigt.
+Tyck till k?r _separat deployment_ av Orbeon enligt instruktionerna som ?terfinns [h?r](http://www.orbeon.com/ops/doc/reference-xforms-java ). Orbeon.war har d?pts om till orbeon-3.7.0.war och deployats p? Tomcat - detta f?r att man ska kunna k?ra flera olika versioner samtidigt.
 
-Observera att filterklassen är felaktigt namngiven i Orbeon-dokumentationen ovan. För orbeon-3.7.1 ska det vara (se web.xml i core-bc/modules/web modulen): 
-	
-	<filter-name>orbeon-xforms-filter</filter-name>
-	  	<filter-class>org.orbeon.oxf.servlet.OPSXFormsFilter</filter-class>
-	  	<init-param>
-	  		<param-name>oxf.xforms.renderer.context</param-name>
-	  		<param-value>/orbeon</param-value>
-	  	</init-param>
-	</filter>
-	
+Observera att filterklassen ?r felaktigt namngiven i Orbeon-dokumentationen ovan. F?r orbeon-3.7.1 ska det vara (se web.xml i core-bc/modules/web modulen): 
+
+    <filter-name>orbeon-xforms-filter</filter-name>
+      	<filter-class>org.orbeon.oxf.servlet.OPSXFormsFilter</filter-class>
+      	<init-param>
+      		<param-name>oxf.xforms.renderer.context</param-name>
+      		<param-value>/orbeon</param-value>
+      	</init-param>
+    </filter>
+    
 
 Cross-context-setup (enligt Orbeon-dokumentationen ovan) har satts genom en context.xml fil under META-INF-katalogen i core-bc/modules/web modulen. 
 
-# Sätta upp sin lokala utvecklingsmiljö 
+# S?tta upp sin lokala utvecklingsmilj? 
 
-För att utveckla och köra projektet lokalt används referensarkitekturens utvecklingsmiljö. Börja därför med att sätta upp utvecklingsmiljön enligt [referensarkitekturens instruktioner](Anvisningar_Utvecklingsmiljo). Se [http://code.google.com/p/oppna-program-tyck-till/source/checkout Source] för information om hur du checkar ut källkoden. 
+F?r att utveckla och k?ra projektet lokalt anv?nds referensarkitekturens utvecklingsmilj?. B?rja d?rf?r med att s?tta upp utvecklingsmilj?n enligt [referensarkitekturens instruktioner](https://github.com/Vastra-Gotalandsregionen/oppna-program/wiki/Anvisningar_Utvecklingsmiljo ). Se [Source](https://github.com/Vastra-Gotalandsregionen//oppna-program-tyck-till/source/checkout ) f?r information om hur du checkar ut k?llkoden. 
 
 ## Installation av Orbeon 
 
-Ladda hem Orbeon 3.7.1 från http://forge.ow2.org/project/showfiles.php?group_id#168. 
+Ladda hem Orbeon 3.7.1 fr?n http://forge.ow2.org/project/showfiles.php?group_id=168. 
 
-Packa upp distributionen till en temporär katalog. Gå till Eclipse. Välj import->war-file. Peka ut orbeon.war som ligger i roten på orbeon-distributionen. Använd defaultinställningar. 
+Packa upp distributionen till en tempor?r katalog. G? till Eclipse. V?lj import->war-file. Peka ut orbeon.war som ligger i roten p? orbeon-distributionen. Anv?nd defaultinst?llningar. 
 
-Välj refactor->rename på projektet. Döp om det till "orbeon-3.7.0".
+V?lj refactor->rename p? projektet. D?p om det till "orbeon-3.7.0".
 
-Deploya orbeon-3.7.0 på Tomcat via Eclipse (genom att välja _Add and remove projects_ på servern).  
+Deploya orbeon-3.7.0 p? Tomcat via Eclipse (genom att v?lja _Add and remove projects_ p? servern).  
 
 ## Deploy av web-projektet 
 
-Deploya även /tyck-till-core-bc-module-web-projektet i Tomcat från Eclipse. Formuläret deployas default på `http://<Tomcat URL>/tyck-till-core-bc-module-web/xforms-jsp/index.jsp`. 
+Deploya ?ven /tyck-till-core-bc-module-web-projektet i Tomcat fr?n Eclipse. Formul?ret deployas default p? `http://<Tomcat URL>/tyck-till-core-bc-module-web/xforms-jsp/index.jsp`. 
 
 
 ## Testa portlets lokalt 
 
-Tyck till innehåller två portlets. Maven-modulen core-bc/module/portlet innehåller produktionsportletten, som länkar in tyck-till-formuläret i en IFrame. Test-portlet-modulen innehåller en enkelt testportlet som är till för att kasta exceptions och testa Portletfiltret, som i sin tur öppnar upp felformuläret i ett popupfönster. Båda portlettarna har inställningar i portlet.xml . Dessa inställningar behöver ändras beroende på vilken miljö man vill köra mot. 
-	
-	
-	
+Tyck till inneh?ller tv? portlets. Maven-modulen core-bc/module/portlet inneh?ller produktionsportletten, som l?nkar in tyck-till-formul?ret i en IFrame. Test-portlet-modulen inneh?ller en enkelt testportlet som ?r till f?r att kasta exceptions och testa Portletfiltret, som i sin tur ?ppnar upp felformul?ret i ett popupf?nster. B?da portlettarna har inst?llningar i portlet.xml . Dessa inst?llningar beh?ver ?ndras beroende p? vilken milj? man vill k?ra mot. 
+
+    
+    
 
 
-För att testa/utveckla dessa lokalt har !OpenPortlet Container på Glassfish använts. Se [referensarkitekturens anvisningar för portlets](http://oppna-program.googlecode.com/svn/reference-architecture/trunk/docs/Teknisk_arkitektur/Systemutveckling/JavaEE/Anvisningar_Anslutningsskikt_Portlet.doc) för mer information om utveckling av JSR 286-portlets och hur installationen av !OpenPortlet Container och Glassfish går till.
+F?r att testa/utveckla dessa lokalt har !OpenPortlet Container p? Glassfish anv?nts. Se [referensarkitekturens anvisningar f?r portlets](https://github.com/Vastra-Gotalandsregionen/oppna-program/raw/gh-pages/reference-architecture/trunk/docs/Teknisk_arkitektur/Systemutveckling/JavaEE/Anvisningar_Anslutningsskikt_Portlet.doc ) f?r mer information om utveckling av JSR 286-portlets och hur installationen av !OpenPortlet Container och Glassfish g?r till.
 
-### Deploy av portlets till !OpenPortlet Container 
+### Deploy av portlets till !OpenPortlet Container  
 
-Starta Glassfish. Gå därefter till http://localhost:8080/portletdriver/admin. Välj tyck-till-portlet.war och tryck på Deploy. Gå därefter till Portlets-fliken där default-portletfönstret automatiskt har uppdaterats med tyck-till-portleten.
+Starta Glassfish. G? d?refter till http://localhost:8080/portletdriver/admin. V?lj tyck-till-portlet.war och tryck p? Deploy. G? d?refter till Portlets-fliken d?r default-portletf?nstret automatiskt har uppdaterats med tyck-till-portleten.
 
-Gör på samma vis för att deploya tyck-till-test-portlet.war. 
+G?r p? samma vis f?r att deploya tyck-till-test-portlet.war. 
 
-# Att skapa en release på google code 
+# Att skapa en release p? google code 
 
-Instruktioner finns [här](Bygganvisningar_Oppna_Program).
+Instruktioner finns [h?r](https://github.com/Vastra-Gotalandsregionen/oppna-program/wiki/Bygganvisningar_Oppna_Program ).
